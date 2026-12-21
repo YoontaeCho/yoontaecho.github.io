@@ -1,0 +1,354 @@
+/* The Projects list follows the publication list's thumbnail and text order. */
+.project-list {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.project-list li {
+  border-top: 1px solid var(--global-divider-color);
+}
+.project-entry, .simulation {
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+.project-entry {
+  padding: 1.6rem 0;
+  color: inherit;
+}
+.project-entry > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 12 / 5;
+  object-fit: cover;
+  object-position: 20% center;
+  border-radius: 6px;
+}
+.project-entry h2, .bimanual h2 {
+  margin: 0 0 .38rem;
+  line-height: 1.3;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+.project-entry h2 span {
+  padding-left: .22rem;
+  font-weight: 300;
+  color: inherit;
+}
+.project-entry h2::after {
+  content: '→';
+  display: inline-block;
+  margin-left: .5em;
+  color: var(--global-theme-color);
+  font-family: "DejaVu Sans", system-ui, sans-serif;
+  font-weight: 400;
+}
+.project-entry p, .bimanual p {margin: 0; line-height: 1.5}
+p.project-meta, .post:has(.bimanual) .post-description {
+  margin: 0 0 .5rem;
+  font-size: .91rem;
+  color: var(--global-text-color);
+  color: color-mix(in srgb, var(--global-text-color) 70%, var(--global-bg-color));
+  font-weight: 400;
+}
+.project-entry:hover, .bimanual .demo:hover {text-decoration: none}
+.project-entry:is(:hover, :focus-visible) h2, .demo:is(:hover, :focus-visible) .demo-label {
+  color: var(--global-theme-color);
+}
+.project-entry:focus-visible, .demo:focus-visible, .demo-player button:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 4px;
+}
+
+/* Full recordings only load when selected. */
+.bimanual {margin-top: 1.35rem}
+.robot-demos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 1.25rem 0 1.5rem;
+}
+.demo, .demo-poster, .demo-label {display: block}
+.demo-poster {position: relative; overflow: hidden; border-radius: 6px; background: #151515}
+.demo-poster img {width: 100%; height: auto; display: block}
+.demo-poster time, .demo-poster::before {
+  position: absolute;
+  bottom: 10px;
+  background: rgb(12 15 18 / 80%);
+  color: white;
+}
+.demo-poster::before {
+  content: '';
+  width: 34px;
+  height: 34px;
+  left: 10px;
+  border-radius: 50%;
+}
+.demo-poster::after {
+  content: '';
+  position: absolute;
+  left: 23px;
+  bottom: 21px;
+  border-left: 10px solid white;
+  border-block: 6px solid transparent;
+}
+.demo:is(:hover, :focus-visible) .demo-poster::before {background: var(--global-theme-color)}
+.demo-poster time {
+  right: 10px;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: .8rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.demo-label {text-align: center; margin-top: .5rem; font-weight: 500}
+.simulation, .task-breakdown, .control-flow {
+  border-top: 1px solid var(--global-divider-color);
+  padding-top: 1.5rem;
+  margin-top: 1.5rem;
+}
+.demo-player {
+  width: min(94vw, 1050px);
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--global-bg-color);
+}
+.demo-player::backdrop {background: rgb(10 12 15 / 82%)}
+.demo-player > div {display: flex; align-items: center; justify-content: space-between; padding: .75rem 1rem}
+.bimanual .demo-player h2 {margin: 0; font-size: 1.1rem}
+.demo-player button {
+  color: var(--global-text-color);
+  background: none;
+  border-radius: 50%;
+  border: 1px solid var(--global-divider-color);
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  line-height: 1;
+  font-size: 1.75rem;
+  cursor: pointer;
+}
+.demo-player video {display: block; width: 100%; max-height: 72vh; background: black}
+html:has(.demo-player[open]) {overflow: hidden}
+@media (max-width: 620px) {
+  .project-entry, .simulation, .robot-demos {grid-template-columns: minmax(0, 1fr)}
+  .project-entry, .simulation {gap: 1rem; padding-block: 1.25rem}
+  .project-entry h2 {font-size: 1.1rem}
+  .project-list {margin-top: 1rem}
+  .simulation {padding-bottom: 0}
+  .simulation .demo {grid-row: 2}
+  .robot-demos {gap: 1.1rem}
+}
+
+/* The two policies meet at the middle frame in either direction. */
+.task-heading {display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .25rem .75rem}
+.task-heading h2 {margin: 0}
+#switch-direction {
+  color: var(--global-theme-color);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: .3rem 0;
+  font-size: .9rem;
+  font-weight: 500;
+}
+#switch-direction::before {content: "⇄"; font-family: "DejaVu Sans", system-ui, sans-serif; margin-right: .35rem}
+#switch-direction:hover {text-decoration: underline}
+#switch-direction:focus-visible {outline: 2px solid currentColor; outline-offset: 3px}
+.transfer {
+  --pick: #b14756;
+  --place: #225fa8;
+  --space: .75rem;
+  margin: 1rem 0 0;
+}
+[data-theme=dark] .transfer {--pick: #ffa1a7; --place: #91c4ff}
+.transfer figcaption {
+  display: flex;
+  margin: 0 calc(10% - .4 * var(--space));
+  text-align: center;
+  font-size: .93rem;
+  font-weight: 500;
+}
+.transfer figcaption span {flex: 1; color: var(--pick); border-bottom: 2px solid; padding-bottom: .7rem}
+.transfer figcaption span + span {color: var(--place)}
+.transfer ol {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.transfer li {position: relative; text-align: center; font-size: .9rem; font-weight: 400; padding-top: .9rem}
+.transfer li::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -1px;
+  width: .64rem;
+  height: .64rem;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--pick);
+}
+.transfer li:nth-child(n+4)::before {background: var(--place)}
+.transfer li:nth-child(3) {font-weight: 500}
+.transfer li:nth-child(3)::before {background: linear-gradient(90deg, var(--pick) 50%, var(--place) 50%); width: .9rem; height: .9rem}
+.transfer img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 5px;
+  margin-bottom: .45rem;
+  border: 1px solid var(--global-divider-color);
+}
+@media (max-width: 620px) {
+  .transfer {
+    --space: .5rem;
+    display: grid;
+    grid-template-columns: 28% 1fr;
+    max-width: 24rem;
+    margin-inline: auto;
+  }
+  .transfer figcaption {
+    flex-direction: column;
+    margin: 0;
+    padding-block: 0;
+    position: relative;
+    text-align: right;
+    font-size: .85rem;
+  }
+  .transfer figcaption span {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    border: 0;
+    padding: 0 .95rem 0 0;
+  }
+  .transfer figcaption::after {
+    content: "";
+    position: absolute;
+    inset: calc(10% - .4 * var(--space)) -1px calc(10% - .4 * var(--space)) auto;
+    width: 2px;
+    background: linear-gradient(var(--pick) 50%, var(--place) 50%);
+  }
+  .transfer ol {grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr}
+  .transfer li {
+    display: flex;
+    align-items: center;
+    padding: 0 0 0 1rem;
+    gap: .6rem;
+    text-align: left;
+    font-size: .85rem;
+  }
+  .transfer img {width: 48%; margin: 0; flex-shrink: 0}
+  .transfer li::before {top: 50%; left: 0}
+  .transfer li:nth-child(3)::before {background: linear-gradient(var(--pick) 50%, var(--place) 50%)}
+}
+
+/* The policy sends commands out and receives state along the same branches. */
+.control-flow {padding-bottom: 1rem}
+.control-loop {
+  display: grid;
+  grid-template-columns: 15fr 17fr 26fr 16fr 26fr;
+  grid-template-areas:
+    "policy combined controller arm  arms"
+    "policy combined controller grip grippers";
+  row-gap: 1rem;
+  margin-top: 1.1rem;
+  text-align: center;
+  line-height: 1.4;
+}
+.flow-policy {grid-area: policy; --node-color: #d76a79; align-self: center}
+.flow-combined {grid-area: combined}
+.flow-controller {grid-area: controller; --node-color: #377cc9}
+.flow-arm {grid-area: arm}
+.flow-arms {grid-area: arms; --node-color: #e39e21}
+.flow-grip {grid-area: grip}
+.flow-grippers {grid-area: grippers; --node-color: #329265}
+.flow-node {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 5.5rem;
+  padding: .9rem;
+  border: 1px solid var(--global-divider-color);
+  border-color: color-mix(in srgb, var(--node-color) 49%, var(--global-bg-color));
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--node-color) 11%, var(--global-bg-color));
+  font-size: .89rem;
+  text-wrap: balance;
+}
+.flow-node strong {font-size: 1rem; font-weight: 500; margin-bottom: .25rem}
+.flow-node > span {font: .8rem/1.45 ui-monospace, monospace; overflow-wrap: anywhere}
+.flow-signals {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-size: .8rem;
+  font-weight: 400;
+}
+.flow-signals > span {
+  position: relative;
+  padding-bottom: .35rem;
+  border-bottom: 2px solid;
+  color: #225fa8;
+}
+.flow-signals > span + span {
+  padding: .35rem 0 0;
+  border: 0;
+  border-top: 2px solid;
+  color: #586270;
+}
+[data-theme=dark] .flow-signals > span {color: #91c4ff}
+[data-theme=dark] .flow-signals > span + span {color: #c0cad6}
+.flow-signals > span > span {color: inherit}
+.flow-signals > span::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  right: 0;
+  border-block: 4px solid transparent;
+  border-left: 8px solid currentColor;
+}
+.flow-signals > span + span::after {
+  inset: -5px auto auto 0;
+  transform: rotate(180deg);
+}
+@media (max-width: 799px) {
+  .control-loop {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "policy policy"
+      "combined combined"
+      "controller controller"
+      "arm grip"
+      "arms grippers";
+    gap: 0 .6rem;
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+  .flow-node {padding: .75rem .2rem; min-height: 0}
+  .flow-node strong {font-size: .94rem}
+  .flow-node > span {font-size: clamp(.675rem, 2.8vw, .8rem)}
+  .flow-signals {flex-direction: row; justify-content: center; gap: .8rem; font-size: .76rem}
+  .flow-signals > span, .flow-signals > span + span {
+    width: calc(50% - .4rem);
+    padding: 1rem .32rem 1rem 0;
+    border: 0;
+    border-right: 2px solid;
+    text-align: right;
+    text-transform: capitalize;
+  }
+  .flow-signals > span + span {border: 0; border-left: 2px solid; padding-inline: .32rem 0; text-align: left}
+  .flow-signals > span > span {display: none}
+  .flow-signals > span::after {inset: auto -5px 0 auto; transform: rotate(90deg)}
+  .flow-signals > span + span::after {inset: 0 auto auto -5px; transform: rotate(-90deg)}
+}

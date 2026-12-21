@@ -1,0 +1,55 @@
+<div class="pact-feature">
+  <link rel="stylesheet" href="{{ '/assets/pact/pact.css' | relative_url }}">
+  <script defer src="{{ '/assets/pact/pact.js' | relative_url }}"></script>
+  <section id="pact" aria-labelledby="pact-title">
+    <p class="pact-eyebrow">Ongoing work</p>
+    <h2 id="pact-title"><strong>PACT</strong> <span>Perceptive humanoid traversal</span></h2>
+    <p class="pact-summary">PACT turns a few demonstrations into training motions for new layouts by planning hand and foot contacts and predicting the paths between them. Our Unitree G1 cleared three hurdles in a row, one more than in any demonstration.</p>
+    <div class="pact-figures">
+      <a href="{{ '/assets/pact/panorama.jpg' | relative_url }}" data-figure="panorama" aria-haspopup="dialog">
+        <img src="{{ '/assets/pact/panorama.jpg' | relative_url }}" width="3840" height="1550" alt="Composite of three separate trials. The G1 steps through a window, crosses hurdles and climbs a ladder.">
+        <span>Three trials on the Unitree G1 <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></span>
+      </a>
+      <a href="{{ '/assets/pact/method.png' | relative_url }}" data-figure="method" aria-haspopup="dialog">
+        <img src="{{ '/assets/pact/method.png' | relative_url }}" width="2850" height="1070" alt="PACT plans contacts, predicts paths and assigns timing. Inverse kinematics produces reference motions for policy training.">
+        <span>How PACT works <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></span>
+      </a>
+    </div>
+    <div class="pact-films" role="group" aria-label="Full robot videos">
+      <a href="{{ '/assets/video/hurdle-front.mp4' | relative_url }}" data-domain="hurdle" aria-label="Play hurdle crossing, 3 minutes 38 seconds" aria-haspopup="dialog">
+        <span class="pact-poster"><img src="{{ '/assets/pact/hurdle.jpg' | relative_url }}" width="800" height="450" alt=""><span class="pact-play"></span><time datetime="PT3M38S">3:38</time></span>
+        <span class="pact-name">Hurdles</span>
+      </a>
+      <a href="{{ '/assets/video/window-front.mp4' | relative_url }}" data-domain="window" aria-label="Play window traversal, 1 minute 4 seconds" aria-haspopup="dialog">
+        <span class="pact-poster"><img src="{{ '/assets/pact/window.jpg' | relative_url }}" width="800" height="450" alt=""><span class="pact-play"></span><time datetime="PT1M4S">1:04</time></span>
+        <span class="pact-name">Window</span>
+      </a>
+      <a href="{{ '/assets/video/ladder-front.mp4' | relative_url }}" data-domain="ladder" aria-label="Play ladder climbing, 2 minutes 54 seconds" aria-haspopup="dialog">
+        <span class="pact-poster"><img src="{{ '/assets/pact/ladder.jpg' | relative_url }}" width="800" height="450" alt=""><span class="pact-play"></span><time datetime="PT2M54S">2:54</time></span>
+        <span class="pact-name">Ladder</span>
+      </a>
+    </div>
+  </section>
+
+  <dialog id="pact-image" class="pact-dialog" aria-labelledby="pact-image-title">
+    <div class="pact-tools">
+      <h2 id="pact-image-title"></h2>
+      <button type="button" id="pact-zoom" aria-pressed="false">Zoom in</button>
+      <button type="button" class="pact-close" aria-label="Close figure" autofocus>×</button>
+    </div>
+    <div class="pact-canvas" tabindex="0" aria-label="Scrollable figure">
+      <img id="pact-large" alt="">
+    </div>
+    <p class="pact-note"></p>
+  </dialog>
+  <dialog id="pact-player" class="pact-dialog" aria-labelledby="pact-video-title">
+    <div class="pact-tools">
+      <h2 id="pact-video-title"></h2>
+      <button type="button" class="pact-close" aria-label="Close video" autofocus>×</button>
+    </div>
+    <video controls muted playsinline preload="none" aria-describedby="pact-description"></video>
+    <div class="pact-chapters" role="group" aria-label="Jump to a recording"></div>
+    <p class="pact-note" id="pact-description"></p>
+    <p class="pact-error" hidden>Playback unavailable. <a>Open the MP4 directly</a></p>
+  </dialog>
+</div>

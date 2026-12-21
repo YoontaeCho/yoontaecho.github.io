@@ -19,16 +19,15 @@ latest_posts:
   enabled: false
 ---
 
-<!-- Profile photo size. The theme default is 30% of the content width on desktop and 100% on phones. -->
+<!-- Keep the photo beside the bio on small screens. -->
 <style>
-  .profile.float-right {
-    float: none;
-    width: 50%;
-    margin: 0 auto 1rem;
+  .post .profile.float-right {
+    float: right;
+    width: min(37%, 145px);
+    margin: 0 0 0.5rem 1rem;
   }
   @media (min-width: 576px) {
-    .profile.float-right {
-      float: right;
+    .post .profile.float-right {
       width: 23%;
       margin: 0 0 0 1.5rem;
     }
@@ -40,3 +39,5 @@ I am an M.S. student at the Kim Jaechul Graduate School of AI at KAIST, advised 
 Before that, I received my B.S. in Mechanical Engineering and Computer Science from KAIST, graduating summa cum laude.
 
 I expect to graduate in February 2027 and am looking for full-time positions. See my [projects](/projects/) for robot videos and my [CV](/cv/) for details.
+
+{% include pact.liquid %}

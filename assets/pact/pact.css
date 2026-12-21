@@ -1,0 +1,132 @@
+/* The feature inherits the current al-folio typeface and light/dark colors. */
+#pact, .pact-dialog {
+  --pact-ink: var(--global-text-color);
+  --pact-secondary: color-mix(in srgb, var(--pact-ink) 68%, var(--global-bg-color));
+  --pact-gap: clamp(12px, 2.1vw, 20px);
+}
+#pact {
+  clear: both;
+  scroll-margin-top: 70px;
+  margin: 14px 0 32px;
+  padding: 26px 0 27px;
+  border-block: 1px solid var(--global-divider-color);
+}
+#pact .pact-eyebrow {
+  margin: 0 0 6px;
+  color: var(--global-theme-color);
+  font-size: .76rem;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+#pact-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px .42em;
+  margin: 0 0 11px;
+  font-size: clamp(1.5rem, 3.35vw, 1.95rem);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+#pact-title strong {font-weight: 700}
+#pact-title span {font-weight: 300}
+#pact .pact-summary {font-size: 1rem; line-height: 1.53; margin-bottom: 19px; text-wrap: pretty}
+#pact .pact-figures, #pact .pact-films {display: grid; gap: var(--pact-gap)}
+#pact .pact-figures {grid-template-columns: 1fr 1fr; margin-bottom: 18px}
+#pact .pact-films {grid-template-columns: repeat(3, minmax(0, 1fr))}
+#pact a {min-width: 0; text-decoration: none; display: block; border-radius: 6px; color: inherit}
+#pact img {display: block; width: 100%; height: auto; margin: 0; border-radius: 6px}
+#pact a[data-figure] {cursor: zoom-in}
+#pact .pact-figures img {background: white; aspect-ratio: 3840 / 1550; object-fit: contain; height: auto}
+#pact a[data-figure=method] img {border: 1px solid #dce0e6; padding: 5px}
+#pact .pact-figures span {
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  margin-top: 7px; font-size: .86rem; line-height: 1.35; font-weight: 400; color: var(--pact-secondary)
+}
+#pact .pact-figures svg {width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.6}
+#pact .pact-poster {position: relative; display: block; border-radius: 6px; overflow: hidden; background: #24272c}
+#pact .pact-poster::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(0deg, rgb(0 0 0 / .32), transparent 33%); pointer-events: none
+}
+#pact .pact-play, #pact time {
+  z-index: 1; position: absolute; display: flex; align-items: center; justify-content: center;
+  bottom: 10px; color: #fff; background: rgb(12 15 18 / .78)
+}
+#pact .pact-play {left: 10px; width: 32px; height: 32px; border-radius: 50%}
+#pact .pact-play::before {content: ''; width: 0; height: 0; margin-left: 3px; border-block: 6px solid transparent; border-left: 10px solid white}
+#pact time {right: 10px; border-radius: 4px; font-size: .78rem; font-weight: 500; padding: 1px 6px; font-variant-numeric: tabular-nums}
+#pact .pact-name {display: block; text-align: center; font-size: .98rem; font-weight: 500; margin-top: 7px}
+#pact a:is(:hover,:focus-visible) > span:last-child {color: var(--global-theme-color)}
+#pact a:is(:hover,:focus-visible) .pact-play {background: var(--global-theme-color)}
+#pact a:is(:hover,:focus-visible) > img {box-shadow: 0 0 0 2px var(--global-theme-color)}
+@media (prefers-reduced-motion: no-preference) {
+  #pact a img, #pact .pact-play {transition: transform .22s ease, background .22s ease, box-shadow .22s ease}
+  #pact .pact-films a:hover img {transform: scale(1.035)}
+}
+#pact :focus-visible, .pact-dialog :focus-visible {outline: 3px solid var(--global-theme-color); outline-offset: 3px}
+@media (max-width: 645px) {
+  #pact {padding-block: 22px; margin-bottom: 24px}
+  #pact .pact-figures {grid-template-columns: minmax(0,1fr); gap: 16px}
+  #pact .pact-films {gap: 8px}
+  #pact .pact-poster img {aspect-ratio: 1.25; height: auto; object-fit: cover}
+  #pact [data-domain=ladder] .pact-poster img {object-position: 15% center}
+  #pact .pact-play {left: 5px; bottom: 6px; width: 23px; height: 23px}
+  #pact .pact-play::before {border-block-width: 4px; border-left-width: 7px; margin-left: 2px}
+  #pact time {bottom: 6px; right: 5px; font-size: .69rem; padding: 0 4px}
+  #pact .pact-name {font-size: .9rem; margin-top: 5px}
+}
+@media (max-width: 400px) {
+  #pact-title {display:block}
+  #pact-title span {display:block;font-size:1.34rem;margin-top:2px}
+}
+html:has(.pact-dialog[open]) {overflow: hidden}
+dialog.pact-dialog {
+  box-sizing: border-box; padding: 0; margin: auto; border: none; border-radius: 12px;
+  max-width: none; max-height: 95vh; max-height: 95dvh; overflow: auto;
+  width: min(94vw, 1440px); color: var(--pact-ink); background: var(--global-bg-color);
+  box-shadow: 0 20px 70px #0004; overscroll-behavior: contain
+}
+.pact-dialog::backdrop {background: rgb(12 13 18 / .80)}
+.pact-dialog .pact-tools {
+  display: flex; align-items: center; gap: 14px; padding: 12px 18px;
+  position: sticky; top: 0; z-index: 2; background: var(--global-bg-color)
+}
+.pact-dialog h2 {flex: 1; margin: 0; font-size: 1.22rem; font-weight: 500; letter-spacing: -.015em}
+.pact-dialog button {
+  border: none; background: transparent; cursor: pointer; color: var(--pact-ink);
+  font-size: .91rem; line-height: 1.3; font-weight: 500; border-radius: 6px; padding: 8px 12px
+}
+.pact-dialog button:hover {color: var(--global-theme-color)}
+.pact-dialog .pact-chapters button[aria-pressed=true] {background: var(--pact-ink); color: var(--global-bg-color)}
+.pact-dialog button.pact-close {
+  color: var(--pact-ink); font-size: 1.8rem; line-height: 1; width: 36px; height: 36px;
+  padding: 0; border: 1px solid var(--global-divider-color); border-radius: 50%; font-weight: 300
+}
+.pact-dialog button.pact-close:hover {background: var(--global-divider-color)}
+.pact-dialog .pact-note {margin: 0; padding: 14px 20px 18px; font-size: .94rem; font-weight: 400; line-height: 1.5; color: var(--pact-secondary)}
+.pact-dialog .pact-canvas {overflow: auto; background: white; max-height: 68vh; max-height: 68dvh; overscroll-behavior: contain}
+.pact-dialog #pact-large {display: block; width: 100%; height: auto; cursor: zoom-in; max-width: none}
+.pact-dialog .pact-canvas.is-zoomed #pact-large {width: max(1400px, 175%); cursor: zoom-out}
+.pact-dialog #pact-zoom {border: 1px solid var(--global-divider-color)}
+#pact-player {width: min(94vw, 980px, 117vh)}
+#pact-player[data-domain=window] {width: min(94vw, 810px, 89vh)}
+#pact-player[data-domain=ladder] {width: min(94vw, 640px)}
+.pact-dialog video {display: block; width: 100%; height: auto; max-height: 62vh; max-height: 62dvh; background: #101114; object-fit: contain}
+#pact-player[data-domain=ladder] video {height: 62vh; height: 62dvh}
+.pact-dialog .pact-chapters {display: flex; gap: 6px; flex-wrap: wrap; padding: 13px 18px 0}
+.pact-dialog .pact-chapters button {border: 1px solid var(--global-divider-color);font-size:.85rem}
+.pact-dialog .pact-error {padding:0 18px 14px;margin:0}
+@media (max-width: 570px), (max-height: 530px) {
+  dialog.pact-dialog {width: 97vw; border-radius: 9px}
+  #pact-player, #pact-player[data-domain] {width: 97vw}
+  .pact-dialog .pact-tools {gap: 6px; padding: 9px 10px}
+  .pact-dialog h2 {font-size: 1rem}
+  .pact-dialog button {font-size: .85rem; padding: 7px 9px}
+  .pact-dialog .pact-note {font-size: .875rem; padding: 12px}
+  .pact-dialog .pact-chapters {gap: 4px; padding: 10px 9px 0}
+  .pact-dialog .pact-chapters button {font-size: .78rem; padding: 8px 6px; flex: 1; white-space: nowrap}
+  .pact-dialog .pact-close {flex-shrink: 0}
+}

@@ -2,19 +2,24 @@
 layout: page
 title: projects
 permalink: /projects/
-description: Robot learning projects, with videos from the real robots.
 nav: true
 nav_order: 2
 ---
 
-<!-- pages/projects.md -->
-<div class="projects">
+<link rel="stylesheet" href="{{ '/assets/projects/projects.css' | relative_url }}">
+
+<ul class="project-list">
   {% assign sorted_projects = site.projects | sort: "importance" %}
-  <div class="container">
-    <div class="row row-cols-1 row-cols-md-2">
-    {% for project in sorted_projects %}
-      {% include projects_horizontal.liquid %}
-    {% endfor %}
-    </div>
-  </div>
-</div>
+  {% for project in sorted_projects %}
+    <li>
+      <a class="project-entry" href="{{ project.project_link | default: project.url | relative_url }}">
+        <img src="{{ project.img | relative_url }}" alt="">
+        <div>
+          <h2>{{ project.title | escape }}{% if project.subtitle %} <span>{{ project.subtitle | escape }}</span>{% endif %}</h2>
+          <p class="project-meta">{{ project.description | escape }}</p>
+          {% if project.summary %}<p>{{ project.summary | escape }}</p>{% endif %}
+        </div>
+      </a>
+    </li>
+  {% endfor %}
+</ul>
