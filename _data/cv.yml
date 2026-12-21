@@ -21,6 +21,7 @@ cv:
         location: Seoul, South Korea
         highlights:
           - "Advisor: Prof. Beomjoon Kim ([HuGe Lab](https://www.hugelab.org/)), expected graduation Feb 2027"
+          - "Thesis (Dec 2026): *Learning Perceptive Humanoid Traversal through Contact and Path Composition*"
 
       - institution: KAIST
         image: assets/img/logo/kaist.png
@@ -113,6 +114,10 @@ design:
     bottom_margin: 0.55in
     show_footer: false
     show_top_note: false
+  header:
+    space_below_name: 0.55cm
+    space_below_headline: 0.55cm
+    space_below_connections: 0.55cm
   templates:
     education_entry:
       # the theme default (*DEGREE* *in* *AREA*) leaves a stray "in" when an entry has no degree
