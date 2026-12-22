@@ -77,16 +77,23 @@ cv:
         url: /projects/bimanual_pick_and_place/
         image: assets/img/bimanual_pallet_to_table.jpg
         highlights:
-          - Developed a bimanual pick-and-place system, from reinforcement learning in massively parallel simulation to deployment on the real robot.
-          - Sim-to-real transfer to a dual-arm robot, moving parts between a slotted pallet and a table.
+          - Trained bimanual pick-and-place policies with reinforcement learning in Isaac Lab (97–99% success in simulation).
+          - Deployed them on a real dual-arm robot with a ROS 2 control stack and AprilTag-based pose estimation.
+          - Designed and 3D-printed soft, hollow gripper tips to add the compliance that the stiff arms lacked.
 
     Technical Skills:
       - label: Robots
         details: Unitree G1, Franka FR3, Fairino FR5
       - label: Simulators
         details: MuJoCo, Isaac Sim (Isaac Lab), Isaac Gym, RaiSim, Genesis
+      - label: Learning & Control
+        details: Reinforcement learning, motion imitation, flow matching, sampling-based MPC, A* contact planning
       - label: Programming
-        details: Python, C++
+        details: Python, C++, PyTorch, ROS 2, Git, Docker
+      - label: Hardware Design
+        details: CAD (Onshape, SolidWorks), 3D printing
+      - label: AI Tools
+        details: Claude, Codex
 
     Honors:
       - label: Academic Excellence Award
