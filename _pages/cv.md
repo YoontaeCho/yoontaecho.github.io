@@ -49,6 +49,18 @@ cv_format: rendercv
   .cv .cv-subtitle {
     font-size: 0.95rem;
   }
+  .cv .cv-authors {
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+  .cv .cv-paper-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1rem;
+    margin-top: 0.3rem;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+  }
   .cv .cv-side {
     flex-shrink: 0;
     font-size: 0.9rem;

@@ -1,6 +1,6 @@
 {%- comment -%}
   One CV row: figure on the left, text on the right.
-  Params: entry (uses entry.image, dates, highlights), title, url, subtitle,
+  Params: entry (uses entry.image, dates, highlights), title, url, subtitle, details,
           side (right-aligned text on the subtitle row), logo (true for institution logos)
 {%- endcomment -%}
 <li class="list-group-item">
@@ -36,6 +36,7 @@
           <span class="cv-side">{{ include.side }}</span>
         </div>
       {% endif %}
+      {{ include.details }}
       {% if include.entry.highlights %}
         <ul class="items">
           {% for item in include.entry.highlights %}

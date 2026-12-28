@@ -1,5 +1,5 @@
 # Single source for the CV: RenderCV renders the PDF from this file, and the /cv/ page renders the same data.
-# The web page uses publisher and image. Project links must be absolute so they also work in the PDF.
+# Publication URLs point to research sites. Use arxiv for the separate preprint link once available.
 cv:
   name: Yoontae Cho
   headline: M.S. Student, Kim Jaechul Graduate School of AI, KAIST
@@ -42,6 +42,17 @@ cv:
         end_date: 2018
 
     Publications:
+      - title: "PACT: Learning Perceptive Humanoid Traversal through Contact and Path Composition"
+        authors:
+          - "**Yoontae Cho**†"
+          - Junhyek Han†
+          - Beomjoon Kim
+        author_note: "† Equal contribution"
+        journal: Submitted to IEEE RA-L
+        url: https://yoontaecho.github.io/pact/
+        image: assets/pact/panorama.jpg
+        date: 2026
+
       - title: "CODA: Depth-Aligned Scene Completion and Object Decomposition from a Single RGB-D Image"
         authors:
           - Dongwon Son
@@ -52,33 +63,26 @@ cv:
           - Jiwook Choi
           - Hyungjin Kim
           - Beomjoon Kim
-        journal: &coda_venue Under review, arXiv:2609.25654
-        publisher: *coda_venue
-        url: https://arxiv.org/abs/2609.25654
+        journal: Under review
+        arxiv: "2609.25654"
+        url: https://dongwon-son.github.io/coda-project-page/
         image: assets/img/publication_preview/coda.jpg
         date: 2026
 
       - title: "CORN: Contact-based Object Representation for Nonprehensile Manipulation of General Unseen Objects"
         authors:
-          - Yoonyoung Cho
-          - Junhyek Han
+          - Yoonyoung Cho†
+          - Junhyek Han†
           - "**Yoontae Cho**"
           - Beomjoon Kim
-        journal: &corn_venue ICLR 2024
-        publisher: *corn_venue
-        url: https://arxiv.org/abs/2403.10760
+        author_note: "† Equal contribution"
+        journal: ICLR 2024
+        arxiv: "2403.10760"
+        url: https://sites.google.com/view/contact-non-prehensile
         image: assets/img/publication_preview/corn.jpg
         date: 2024
 
     Projects:
-      - name: PACT — Perceptive Humanoid Traversal
-        date: Ongoing
-        project_link: https://yoontaecho.github.io/pact/
-        image: assets/pact/panorama.jpg
-        highlights:
-          - Generated 210 reference motions from 10 demonstrations using contact planning and learned path prediction.
-          - Deployed three policies on a Unitree G1 for hurdles, windows and ladders. Each succeeded in all five trials.
-
       - name: Bimanual Pick-and-Place, Industry Project with LG
         start_date: 2025-09
         end_date: 2026-02
@@ -136,18 +140,21 @@ design:
       body: 9.75pt
     line_spacing: 0.55em
   section_titles:
-    space_above: 0.45cm
+    space_above: 0.42cm
     space_below: 0.22cm
   sections:
     space_between_regular_entries: 0.9em
     space_between_text_based_entries: 0.2em
   entries:
+    date_and_location_width: 6.6cm
     side_space: 0cm
   header:
     space_below_name: 0.4cm
     space_below_headline: 0.4cm
     space_below_connections: 0.4cm
   templates:
+    publication_entry:
+      main_column: "**TITLE**\nAUTHORS (AUTHOR_NOTE)\nJOURNAL · URL · [arXiv:ARXIV](https://arxiv.org/abs/ARXIV)"
     normal_entry:
       main_column: "**[NAME](PROJECT_LINK)**\nSUMMARY\nHIGHLIGHTS"
     education_entry:

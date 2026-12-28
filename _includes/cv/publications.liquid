@@ -1,6 +1,21 @@
 {%- comment -%} Overrides the al_folio_cv template: paper figure instead of a year badge. {%- endcomment -%}
 <ul class="card-text font-weight-light list-group list-group-flush">
   {% for entry in entries %}
-    {% include cv/figure_entry.liquid entry=entry title=entry.title url=entry.url subtitle=entry.publisher %}
+    {% assign paper_url = entry.url %}
+    {% if entry.arxiv %}
+      {% assign paper_url = 'https://arxiv.org/abs/' | append: entry.arxiv %}
+    {% endif %}
+    {% capture publication_details %}
+      <div class="cv-authors">
+        {{ entry.authors | join: ', ' | markdownify | remove: '<p>' | remove: '</p>' }}
+        {% if entry.author_note %}<small>({{ entry.author_note }})</small>{% endif %}
+      </div>
+      <div class="cv-paper-links">
+        <em>{{ entry.journal }}</em>
+        <a href="{{ entry.url }}">{{ entry.url | remove_first: 'https://' | split: '/' | join: '/' }}</a>
+        {% if entry.arxiv %}<a href="{{ paper_url }}">arXiv:{{ entry.arxiv }}</a>{% endif %}
+      </div>
+    {% endcapture %}
+    {% include cv/figure_entry.liquid entry=entry title=entry.title url=paper_url details=publication_details %}
   {% endfor %}
 </ul>
