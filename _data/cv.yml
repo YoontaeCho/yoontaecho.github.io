@@ -1,5 +1,5 @@
 # Single source for the CV: RenderCV renders the PDF from this file, and the /cv/ page renders the same data.
-# Keys RenderCV does not know (publisher, image, url on projects) are read only by the web page.
+# The web page uses publisher and image. Project links must be absolute so they also work in the PDF.
 cv:
   name: Yoontae Cho
   headline: M.S. Student, Kim Jaechul Graduate School of AI, KAIST
@@ -71,10 +71,18 @@ cv:
         date: 2024
 
     Projects:
+      - name: PACT — Perceptive Humanoid Traversal
+        date: Ongoing
+        project_link: https://yoontaecho.github.io/pact/
+        image: assets/pact/panorama.jpg
+        highlights:
+          - Generated 210 reference motions from 10 demonstrations using contact planning and learned path prediction.
+          - Deployed three policies on a Unitree G1 for hurdles, windows and ladders. Each succeeded in all five trials.
+
       - name: Bimanual Pick-and-Place, Industry Project with LG
         start_date: 2025-09
         end_date: 2026-02
-        url: /projects/bimanual_pick_and_place/
+        project_link: https://yoontaecho.github.io/projects/bimanual_pick_and_place/
         image: assets/img/bimanual_pallet_to_table.jpg
         highlights:
           - Trained bimanual pick-and-place policies with reinforcement learning in Isaac Lab (97–99% success in simulation).
@@ -117,15 +125,31 @@ design:
   theme: sb2nov
   page:
     size: a4
+    left_margin: 0.5in
+    right_margin: 0.5in
     top_margin: 0.55in
     bottom_margin: 0.55in
     show_footer: false
     show_top_note: false
+  typography:
+    font_size:
+      body: 9.75pt
+    line_spacing: 0.55em
+  section_titles:
+    space_above: 0.45cm
+    space_below: 0.22cm
+  sections:
+    space_between_regular_entries: 0.9em
+    space_between_text_based_entries: 0.2em
+  entries:
+    side_space: 0cm
   header:
-    space_below_name: 0.55cm
-    space_below_headline: 0.55cm
-    space_below_connections: 0.55cm
+    space_below_name: 0.4cm
+    space_below_headline: 0.4cm
+    space_below_connections: 0.4cm
   templates:
+    normal_entry:
+      main_column: "**[NAME](PROJECT_LINK)**\nSUMMARY\nHIGHLIGHTS"
     education_entry:
       # the theme default (*DEGREE* *in* *AREA*) leaves a stray "in" when an entry has no degree
       main_column: "**INSTITUTION**\n*DEGREE* in *AREA*\nSUMMARY\nHIGHLIGHTS"
