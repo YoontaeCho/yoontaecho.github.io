@@ -3,7 +3,11 @@
   <script defer src="{{ '/assets/pact/pact.js' | relative_url }}"></script>
   <section id="pact" aria-labelledby="pact-title">
     <p class="pact-eyebrow">Ongoing work</p>
-    <h2 id="pact-title"><strong>PACT</strong> <span>Perceptive humanoid traversal</span></h2>
+    {% assign pact_project = site.projects | where: "title", "PACT" | first %}
+    <a class="pact-project" href="{{ pact_project.project_link | relative_url }}">
+      <h2 id="pact-title"><strong>PACT</strong> <span>Perceptive humanoid traversal</span></h2>
+      <span>Project page →</span>
+    </a>
     <p class="pact-summary">PACT turns a few demonstrations into training motions for new layouts by planning hand and foot contacts and predicting the paths between them. Our Unitree G1 cleared three hurdles in a row, one more than in any demonstration.</p>
     <div class="pact-figures">
       <a href="{{ '/assets/pact/panorama.jpg' | relative_url }}" data-figure="panorama" aria-haspopup="dialog">
