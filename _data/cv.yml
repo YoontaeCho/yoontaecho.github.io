@@ -93,6 +93,17 @@ cv:
           - Deployed them on a real dual-arm robot with a ROS 2 control stack and AprilTag-based pose estimation.
           - Designed and 3D-printed soft, hollow gripper tips to add the compliance that the stiff arms lacked.
 
+      - name: Legged Manipulator Pick-Up, Research Internship at KAIST
+        start_date: 2024-01
+        end_date: 2024-06
+        project_link: https://yoontaecho.github.io/projects/legged_manipulator/
+        image: assets/img/legged_vision_bar.jpg
+        highlights:
+          - "Advisor: Prof. Jemin Hwangbo ([Robotics & AI Lab](https://railab.kaist.ac.kr/))"
+          - Trained a quadruped with an arm to find, walk to and pick up objects using hierarchical RL in Isaac Gym.
+          - Combined RL for the legs with inverse kinematics for the arm to walk and reach at the same time.
+          - Trained a wrist-camera policy that picked up a small cube with 99% success in simulation.
+
     Technical Skills:
       - label: Robots
         details: Unitree G1, Franka FR3, Fairino FR5

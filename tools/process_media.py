@@ -22,6 +22,8 @@ class Clip:
     start: float | None = None
     end: float | None = None
     crop: str | None = None
+    graph: str | None = None
+    hold: float = 0.0
     poster_time: float = 0.0
 
 
@@ -58,7 +60,11 @@ def encode_clip(clip: Clip, args: Args) -> Path:
     filters = []
     if clip.crop is not None:
         filters.append(f"crop={clip.crop}")
-    filters += [f"scale=-2:'min(ih,{args.height})'", f"fps={args.fps}"]
+    if clip.graph is not None:
+        filters.append(clip.graph)
+    if clip.hold > 0:
+        filters.append(f"tpad=stop_mode=clone:stop_duration={clip.hold}")
+    filters += [f"scale=-2:'trunc(min(ih,{args.height})/2)*2'", f"fps={args.fps}"]
 
     run_ffmpeg(
         [

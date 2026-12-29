@@ -1,0 +1,8 @@
+{%- comment -%} Set frozen=true once the low-level controller is trained and only the high-level policy learns. {%- endcomment -%}
+<div class="policy-stack{% if include.frozen %} is-frozen{% endif %}">
+  <div class="flow-node"><strong>Observations</strong>Robot state, plus object pose or wrist-camera images</div>
+  <div class="policy-arrow" aria-hidden="true"></div>
+  <div class="flow-node"><span class="step-number">Steps 3 and 4{% if include.frozen %} · learning now{% endif %}</span><strong>High-level policy</strong>Chooses base velocity, hand pose and gripper action</div>
+  <div class="policy-arrow" aria-hidden="true"></div>
+  <div class="flow-node"><span class="step-number">Steps 1 and 2{% if include.frozen %} · frozen{% endif %}</span><strong>Low-level controller</strong>Moves the legs and arm to follow those commands</div>
+</div>

@@ -1,6 +1,7 @@
 # One entry per web clip. `src` is relative to --raw-dir.
 # Outputs: assets/video/<name>.mp4 and a poster frame at assets/img/<name>.jpg.
-# Optional per-clip keys: start, end (seconds), crop ("w:h:x:y", applied before scaling).
+# Optional per-clip keys: start, end (seconds), crop ("w:h:x:y", applied before scaling),
+# graph (ffmpeg filter graph, applied after crop), hold (seconds to freeze the last frame).
 clips:
   - name: humanoid_hurdle
     src: IMG_8343.MOV
@@ -17,3 +18,51 @@ clips:
   - name: bimanual_table_to_pallet
     src: table_to_pallet (1).MOV
     poster_time: 20.0
+  - name: legged_vision_bar
+    src: legged_manipulator/vision_bar.gif
+    end: 10.1
+    graph: "split=3[a][b][c];[a]crop=146:146:6:27,scale=189:189[m];[b]crop=146:146:3:223,scale=189:189[d];[m][d]vstack[v];[c]crop=455:378:176:0[r];[v][r]hstack"
+    hold: 1.5
+    poster_time: 10.5
+  - name: legged_vision_search
+    src: legged_manipulator/vision_search.gif
+    end: 10.8
+    graph: "split=3[a][b][c];[a]crop=144:144:45:1,scale=123:123[m];[b]crop=144:144:238:1,scale=123:123[d];[m][d]vstack[v];[c]crop=290:246:100:157[r];[v][r]hstack"
+    hold: 1.0
+    poster_time: 9.0
+  - name: legged_cube_retry
+    src: legged_manipulator/cube_retry.gif
+    end: 6.4
+    hold: 1.5
+    poster_time: 7.0
+  - name: legged_cube_fail
+    src: legged_manipulator/cube_fail.gif
+    end: 17.3
+    poster_time: 15.0
+  - name: legged_anygrasp
+    src: legged_manipulator/anygrasp.gif
+    poster_time: 2.0
+  - name: legged_walk_forward
+    src: legged_manipulator/walk_forward.gif
+    poster_time: 2.0
+  - name: legged_walk_backward
+    src: legged_manipulator/walk_backward.gif
+    poster_time: 2.0
+  - name: legged_walk_sideways
+    src: legged_manipulator/walk_sideways.gif
+    poster_time: 2.0
+  - name: legged_walk_turn
+    src: legged_manipulator/walk_turn.gif
+    poster_time: 2.0
+  - name: legged_reach_without
+    src: legged_manipulator/reach_without.gif
+    poster_time: 4.0
+  - name: legged_reach_with
+    src: legged_manipulator/reach_with.gif
+    poster_time: 11.0
+  - name: legged_joint_control
+    src: legged_manipulator/joint_control.gif
+    poster_time: 3.0
+  - name: legged_cartesian_control
+    src: legged_manipulator/cartesian_control.gif
+    poster_time: 9.0
