@@ -1,0 +1,1 @@
+(()=>{const e=document.querySelectorAll(".legged video"),r=matchMedia("(prefers-reduced-motion: reduce)").matches;for(const r of e)r.autoplay=!1,r.pause();if(r||!("IntersectionObserver"in window))return;const t=new IntersectionObserver(e=>{for(const{target:r,isIntersecting:t}of e)t?r.play().catch(()=>{}):r.pause()},{threshold:.25});e.forEach(e=>t.observe(e))})();
