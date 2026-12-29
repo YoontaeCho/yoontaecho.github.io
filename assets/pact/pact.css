@@ -28,8 +28,9 @@
   gap: .25rem 1rem;
   margin-bottom: 11px;
 }
-#pact .pact-project > span {color: var(--global-theme-color); font-size: .95rem; font-weight: 500}
-#pact .pact-project:is(:hover, :focus-visible) > span {text-decoration: underline; text-underline-offset: .2em}
+#pact .pact-links {display: flex; flex-wrap: wrap; gap: .25rem 1.2rem}
+#pact .pact-links a {color: var(--global-theme-color); font-size: .95rem; font-weight: 500}
+#pact .pact-links a:is(:hover, :focus-visible) {text-decoration: underline; text-underline-offset: .2em}
 #pact-title {
   display: flex;
   flex-wrap: wrap;
