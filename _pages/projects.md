@@ -6,7 +6,7 @@ nav: true
 nav_order: 2
 ---
 
-<link rel="stylesheet" href="{{ '/assets/projects/projects.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/projects/projects.css' | relative_url | bust_file_cache }}">
 
 <ul class="project-list">
   {% assign sorted_projects = site.projects | sort: "importance" %}

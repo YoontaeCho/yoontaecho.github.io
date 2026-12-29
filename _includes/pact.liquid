@@ -1,13 +1,16 @@
 <div class="pact-feature">
-  <link rel="stylesheet" href="{{ '/assets/pact/pact.css' | relative_url }}">
-  <script defer src="{{ '/assets/pact/pact.js' | relative_url }}"></script>
+  <link rel="stylesheet" href="{{ '/assets/pact/pact.css' | relative_url | bust_file_cache }}">
+  <script defer src="{{ '/assets/pact/pact.js' | relative_url | bust_file_cache }}"></script>
   <section id="pact" aria-labelledby="pact-title">
     <p class="pact-eyebrow">Ongoing work</p>
     {% assign pact_project = site.projects | where: "title", "PACT" | first %}
-    <a class="pact-project" href="{{ pact_project.project_link | relative_url }}">
+    <div class="pact-project">
       <h2 id="pact-title"><strong>PACT</strong> <span>Perceptive humanoid traversal</span></h2>
-      <span>Project page →</span>
-    </a>
+      <div class="pact-links">
+        <a href="https://arxiv.org/abs/{{ pact_project.arxiv }}">Paper (arXiv)</a>
+        <a href="{{ pact_project.project_link | relative_url }}">Project page →</a>
+      </div>
+    </div>
     <p class="pact-summary">PACT turns a few demonstrations into training motions for new layouts by planning hand and foot contacts and predicting the paths between them. Our Unitree G1 cleared three hurdles in a row, one more than in any demonstration.</p>
     <div class="pact-figures">
       <a href="{{ '/assets/pact/panorama.jpg' | relative_url }}" data-figure="panorama" aria-haspopup="dialog">

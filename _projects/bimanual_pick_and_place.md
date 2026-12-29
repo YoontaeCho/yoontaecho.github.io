@@ -8,8 +8,8 @@ importance: 2
 ---
 
 <div class="bimanual">
-  <link rel="stylesheet" href="{{ '/assets/projects/projects.css' | relative_url }}">
-  <script defer src="{{ '/assets/projects/bimanual.js' | relative_url }}"></script>
+  <link rel="stylesheet" href="{{ '/assets/projects/projects.css' | relative_url | bust_file_cache }}">
+  <script defer src="{{ '/assets/projects/bimanual.js' | relative_url | bust_file_cache }}"></script>
   <p>Two Fairino FR5 arms move a part between a vertical slot in a pallet and a flat tabletop.</p>
   <div class="robot-demos" role="group" aria-label="Real robot demonstrations">
     <a class="demo" href="{{ '/assets/video/bimanual_pallet_to_table.mp4' | relative_url }}" aria-label="Play pallet to table, 45 seconds">

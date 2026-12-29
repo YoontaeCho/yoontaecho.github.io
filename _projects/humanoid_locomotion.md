@@ -2,11 +2,12 @@
 layout: null
 title: PACT
 subtitle: Perceptive humanoid traversal
-description: Ongoing research
+description: Under review · arXiv 2026
 summary: PACT turns a few demonstrations into training motions for a Unitree G1 to cross hurdles, step through windows and climb ladders.
 img: assets/pact/panorama.jpg
 importance: 1
 project_link: "https://yoontaecho.github.io/pact/"
+arxiv: "2612.44993"
 sitemap: false
 ---
 

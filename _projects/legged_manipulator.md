@@ -8,8 +8,8 @@ importance: 3
 ---
 
 <div class="legged">
-  <link rel="stylesheet" href="{{ '/assets/projects/projects.css' | relative_url }}">
-  <script defer src="{{ '/assets/projects/clips.js' | relative_url }}"></script>
+  <link rel="stylesheet" href="{{ '/assets/projects/projects.css' | relative_url | bust_file_cache }}">
+  <script defer src="{{ '/assets/projects/clips.js' | relative_url | bust_file_cache }}"></script>
   <p>The goal: a Unitree Go1 with a WidowX arm walks to an object and picks it up, seeing it only through a camera on its wrist. I trained the policies with reinforcement learning in Isaac Gym. All results are in simulation.</p>
   <div class="legged-lead">
     {% include clip.liquid name="legged_vision_bar" caption="The final policy finds a 4 × 4 × 12 cm bar, lines up its gripper and lifts it. Left: the object mask (top) and masked depth (bottom) from the wrist camera." %}
