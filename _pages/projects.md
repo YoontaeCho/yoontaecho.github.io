@@ -9,7 +9,7 @@ nav_order: 2
 <link rel="stylesheet" href="{{ '/assets/projects/projects.css' | relative_url | bust_file_cache }}">
 
 <ul class="project-list">
-  {% assign sorted_projects = site.projects | sort: "importance" %}
+  {% assign sorted_projects = site.projects | where_exp: "project", "project.listed != false" | sort: "importance" %}
   {% for project in sorted_projects %}
     <li>
       <a class="project-entry" href="{{ project.project_link | default: project.url | relative_url }}">
